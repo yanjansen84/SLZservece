@@ -837,7 +837,7 @@ export function App() {
       : 'explorar';
 
   return (
-    <div className="flex min-h-dvh w-full bg-[#F4F6F8]">
+    <div className="flex h-dvh w-full overflow-hidden bg-[#F4F6F8]">
       {showDesktopSidebar && currentUser && (
         <DesktopSidebar
           activeTab={activeNavTab}
@@ -849,8 +849,8 @@ export function App() {
         />
       )}
 
-      <main className="relative flex min-h-dvh min-w-0 flex-1 flex-col bg-[#F4F6F8] lg:h-dvh lg:overflow-hidden">
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto">
+      <main className="relative flex h-dvh min-w-0 flex-1 flex-col overflow-hidden bg-[#F4F6F8]">
+        <div ref={scrollContainerRef} className="flex flex-1 min-h-0 flex-col overflow-y-auto">
           {renderScreen()}
         </div>
 
@@ -864,7 +864,7 @@ export function App() {
         )}
 
         {toast && (
-          <div className="pointer-events-none fixed right-4 bottom-20 left-4 z-50 flex justify-center lg:bottom-6 lg:left-auto lg:right-6">
+          <div className="pointer-events-none fixed right-4 bottom-24 left-4 z-50 flex justify-center lg:bottom-6 lg:left-auto lg:right-6">
             <div className="rounded-xl bg-[#0F2942] px-4 py-2.5 text-center text-xs font-semibold text-white shadow-lg border border-white/10">
               {toast}
             </div>

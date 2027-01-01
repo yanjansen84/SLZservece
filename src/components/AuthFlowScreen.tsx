@@ -399,7 +399,7 @@ export function AuthFlowScreen({
         />
 
         {/* Mobile Header */}
-        <div className="px-6 pt-9 pb-6 lg:hidden">
+        <div className="px-6 safe-top-lg pb-6 lg:hidden">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-orange-300">
             <ShieldCheck className="h-3.5 w-3.5" />
             SLZ Service · Segurança Eletrônica
@@ -556,7 +556,7 @@ export function AuthFlowScreen({
         />
 
         <div className="flex flex-1 flex-col lg:col-span-7">
-          <header className="bg-[#0F2942] px-5 pt-5 pb-6 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
+          <header className="bg-[#0F2942] px-5 safe-top pb-6 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
             <div className="mx-auto w-full max-w-md">
               <button
                 type="button"
@@ -660,7 +660,7 @@ export function AuthFlowScreen({
         />
 
         <div className="flex flex-1 flex-col lg:col-span-7">
-          <header className="bg-[#0F2942] px-5 pt-5 pb-6 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
+          <header className="bg-[#0F2942] px-5 safe-top pb-6 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
             <div className="mx-auto w-full max-w-md">
               <button
                 type="button"
@@ -797,7 +797,7 @@ export function AuthFlowScreen({
       />
 
       <div className="flex flex-1 flex-col lg:col-span-7 lg:h-dvh lg:overflow-y-auto">
-        <header className="sticky top-0 z-20 bg-[#0F2942] px-4 pt-4 pb-4 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
+        <header className="sticky top-0 z-20 bg-[#0F2942] px-4 safe-top pb-4 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
           <div className="mx-auto w-full max-w-xl">
             <div className="flex items-center justify-between">
               <button

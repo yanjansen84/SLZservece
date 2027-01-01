@@ -103,7 +103,7 @@ export function OrderDetailScreen({
 
   return (
     <div className="flex min-h-full flex-col bg-[#F4F6F8]">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:px-8">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 safe-top pb-3 lg:px-8 lg:py-3">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between">
           <button
             type="button"

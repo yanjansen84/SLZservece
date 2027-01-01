@@ -75,7 +75,7 @@ export function WalletScreen({
 
   return (
     <div className="flex flex-col pb-6">
-      <header className="bg-[#0F2942] px-4 pt-5 pb-6 text-white lg:px-8 lg:py-7">
+      <header className="bg-[#0F2942] px-4 safe-top pb-6 text-white lg:px-8 lg:py-7">
         <div className="mx-auto w-full max-w-6xl lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div>
             <div className="flex items-center gap-3">

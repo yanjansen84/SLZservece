@@ -40,7 +40,7 @@ export function MyProfileScreen({
 
   return (
     <div className="flex flex-col pb-6">
-      <header className="border-b border-slate-200 bg-white px-4 pt-5 pb-4 lg:px-8 lg:py-6">
+      <header className="border-b border-slate-200 bg-white px-4 safe-top pb-4 lg:px-8 lg:py-6">
         <div className="mx-auto flex w-full max-w-6xl items-start gap-3.5">
           <div
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-extrabold text-white"
