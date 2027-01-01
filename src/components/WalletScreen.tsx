@@ -74,48 +74,56 @@ export function WalletScreen({
   };
 
   return (
-    <div className="flex flex-col pb-4">
-      <header className="bg-[#0F2942] px-4 pt-5 pb-6 text-white">
-        <div className="flex items-center justify-between">
-          <h1 className="font-display text-lg font-extrabold">Carteira Unificada</h1>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
-            <ShieldCheck className="h-3 w-3" />
-            Subconta Intermediadora
-          </span>
-        </div>
+    <div className="flex flex-col pb-6">
+      <header className="bg-[#0F2942] px-4 pt-5 pb-6 text-white lg:px-8 lg:py-7">
+        <div className="mx-auto w-full max-w-6xl lg:flex lg:items-end lg:justify-between lg:gap-6">
+          <div>
+            <div className="flex items-center gap-3">
+              <h1 className="font-display text-lg font-extrabold lg:text-2xl">
+                Carteira Unificada
+              </h1>
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
+                <ShieldCheck className="h-3 w-3" />
+                Subconta Intermediadora
+              </span>
+            </div>
 
-        <div className="mt-4">
-          <p className="text-xs text-slate-300">Saldo disponível (saque ou novas contratações)</p>
-          <p className="mt-1 font-display text-3xl font-extrabold tracking-tight tabular-nums">
-            {formatBRL(availableBalance)}
-          </p>
-        </div>
+            <div className="mt-4">
+              <p className="text-xs text-slate-300">
+                Saldo disponível (saque ou novas contratações)
+              </p>
+              <p className="mt-1 font-display text-3xl font-extrabold tracking-tight tabular-nums lg:text-4xl">
+                {formatBRL(availableBalance)}
+              </p>
+            </div>
+          </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            disabled={availableBalance <= 0}
-            onClick={() => {
-              setWithdrawAmount(availableBalance);
-              setShowPixModal(true);
-            }}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#EA580C] py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] disabled:opacity-50"
-          >
-            <QrCode className="h-4 w-4" />
-            Sacar via Pix
-          </button>
-          <button
-            type="button"
-            onClick={onGoHire}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-white/12 border border-white/15 py-2.5 text-xs font-bold text-white hover:bg-white/20"
-          >
-            <Compass className="h-4 w-4" />
-            Contratar com Saldo
-          </button>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 lg:mt-0 lg:w-96">
+            <button
+              type="button"
+              disabled={availableBalance <= 0}
+              onClick={() => {
+                setWithdrawAmount(availableBalance);
+                setShowPixModal(true);
+              }}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-[#EA580C] py-2.5 px-4 text-xs font-bold text-white shadow-xs hover:bg-[#C2410C] disabled:opacity-50"
+            >
+              <QrCode className="h-4 w-4" />
+              Sacar via Pix
+            </button>
+            <button
+              type="button"
+              onClick={onGoHire}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-white/12 border border-white/15 py-2.5 px-4 text-xs font-bold text-white hover:bg-white/20"
+            >
+              <Compass className="h-4 w-4" />
+              Contratar com Saldo
+            </button>
+          </div>
         </div>
       </header>
 
-      <div className="space-y-4 p-4">
+      <div className="mx-auto w-full max-w-6xl space-y-4 p-4 lg:px-8 lg:py-6">
         {/* Escrow Overview Tiles */}
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl border border-emerald-200 bg-white p-3.5">

@@ -99,8 +99,8 @@ export function NegotiationRoomScreen({
   return (
     <div className="flex min-h-full flex-col bg-[#F4F6F8]">
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3">
-        <div className="flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:px-8">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2">
           <button
             type="button"
             aria-label="Voltar para negociações"
@@ -144,9 +144,11 @@ export function NegotiationRoomScreen({
         </div>
       </header>
 
-      {/* Pinned Deal Card */}
-      <div className="border-b border-slate-200 bg-white px-4 py-3 shadow-2xs">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+      {/* Split Desktop / Stacked Mobile Body */}
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col lg:grid lg:grid-cols-12 lg:gap-6 lg:px-8 lg:py-6">
+        {/* Left: Pinned Deal Card */}
+        <div className="border-b border-slate-200 bg-white px-4 py-3 shadow-2xs lg:col-span-5 lg:border-b-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 lg:sticky lg:top-20 lg:bg-white lg:p-5 lg:shadow-2xs">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -273,8 +275,9 @@ export function NegotiationRoomScreen({
         </div>
       </div>
 
-      {/* Chat Messages */}
-      <div className="flex-1 space-y-3 p-4">
+        {/* Right: Chat Messages + Composer */}
+        <div className="flex flex-1 flex-col lg:col-span-7 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:min-h-[540px]">
+          <div className="flex-1 space-y-3 p-4 lg:p-5">
         <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600">
           <p className="font-bold text-slate-800">Escopo combinado:</p>
           <p className="mt-0.5">{thread.scope}</p>
@@ -381,6 +384,8 @@ export function NegotiationRoomScreen({
           </div>
         </div>
       )}
+        </div>
+      </div>
 
       {/* Counter-Proposal Modal */}
       {showCounterModal && (

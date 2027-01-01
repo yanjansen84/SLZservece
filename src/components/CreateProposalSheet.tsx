@@ -76,22 +76,24 @@ export function CreateProposalSheet({
 
   return (
     <div className="flex min-h-full flex-col bg-[#F4F6F8]">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700"
-        >
-          <ArrowLeft className="h-4.5 w-4.5" />
-          Voltar
-        </button>
-        <span className="font-display text-sm font-bold text-slate-900">
-          Propor Diária / Parceria
-        </span>
-        <span className="w-12" />
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:px-8">
+        <div className="mx-auto flex w-full max-w-4xl items-center justify-between">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700"
+          >
+            <ArrowLeft className="h-4.5 w-4.5" />
+            Voltar
+          </button>
+          <span className="font-display text-sm font-bold text-slate-900 lg:text-base">
+            Propor Diária / Parceria
+          </span>
+          <span className="w-12" />
+        </div>
       </header>
 
-      <div className="flex-1 space-y-3.5 p-4 pb-28">
+      <div className="mx-auto w-full max-w-4xl flex-1 space-y-3.5 p-4 pb-28 lg:px-8 lg:py-6">
         {/* Target Summary */}
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5">
           <div
@@ -366,7 +368,8 @@ export function CreateProposalSheet({
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 safe-bottom space-y-2">
+      <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 safe-bottom">
+        <div className="mx-auto w-full max-w-4xl space-y-2 lg:px-4">
         {formError && (
           <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
             {formError}
@@ -400,6 +403,7 @@ export function CreateProposalSheet({
           <ShieldCheck className="h-4.5 w-4.5" />
           Enviar Proposta ({formatBRL(split.dailyRate)})
         </button>
+        </div>
       </div>
     </div>
   );

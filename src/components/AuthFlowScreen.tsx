@@ -73,6 +73,62 @@ function GoogleIcon() {
   );
 }
 
+function DesktopBrandPanel({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <div className="hidden lg:flex lg:col-span-5 lg:flex-col lg:justify-between bg-[#0F2942] p-10 xl:p-12 text-white">
+      <div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-orange-300">
+          <ShieldCheck className="h-4 w-4" />
+          SLZ Service · Segurança Eletrônica
+        </div>
+
+        <h1 className="mt-8 font-display text-3xl xl:text-4xl font-extrabold leading-tight tracking-tight">
+          {title}
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-slate-300 max-w-md">{subtitle}</p>
+
+        <div className="mt-10 space-y-4">
+          {[
+            {
+              title: 'Técnicos autônomos e equipes completas',
+              desc: 'Contrate 1 técnico, dupla, trio ou a equipe inteira disponível no dia.',
+            },
+            {
+              title: 'Negociação e pagamento em custódia (5% / 5%)',
+              desc: 'Valor protegido até a conclusão da OS com repasse direto para a carteira.',
+            },
+            {
+              title: 'Reputação dupla e portfólio verificado',
+              desc: 'Veja fotos reais de instalações e avaliações como executor e como contratante.',
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5"
+            >
+              <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-400" />
+              <div>
+                <p className="text-xs font-bold text-white">{item.title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-300">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p className="text-xs text-slate-400">
+        CFTV IP · Controle de Acesso · Redes · Cercas Elétricas · Portaria Remota
+      </p>
+    </div>
+  );
+}
+
 export function AuthFlowScreen({
   initialMode = 'login',
   oauthUser = null,
@@ -336,8 +392,14 @@ export function AuthFlowScreen({
      ======================= */
   if (mode === 'login') {
     return (
-      <div className="flex min-h-full flex-col bg-[#0F2942] text-white">
-        <div className="px-6 pt-9 pb-6">
+      <div className="flex min-h-full flex-col bg-[#0F2942] text-white lg:grid lg:min-h-dvh lg:grid-cols-12 lg:bg-[#F4F6F8]">
+        <DesktopBrandPanel
+          title="Contrate e preste serviços em segurança eletrônica com confiança."
+          subtitle="A rede operacional que conecta empresas integradoras e técnicos autônomos com negociação estruturada, custódia segura e reputação bilateral."
+        />
+
+        {/* Mobile Header */}
+        <div className="px-6 pt-9 pb-6 lg:hidden">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-orange-300">
             <ShieldCheck className="h-3.5 w-3.5" />
             SLZ Service · Segurança Eletrônica
@@ -351,8 +413,16 @@ export function AuthFlowScreen({
           </p>
         </div>
 
-        <div className="flex flex-1 flex-col rounded-t-3xl bg-[#F4F6F8] px-5 pt-6 pb-8 text-slate-900">
-          <div className="space-y-4">
+        <div className="flex flex-1 flex-col rounded-t-3xl bg-[#F4F6F8] px-5 pt-6 pb-8 text-slate-900 lg:col-span-7 lg:items-center lg:justify-center lg:rounded-none lg:px-10">
+          <div className="w-full max-w-md space-y-4">
+            <div className="hidden lg:block lg:mb-2">
+              <h2 className="font-display text-2xl font-extrabold text-[#0F2942]">
+                Acesse sua conta
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Entre com sua conta Google ou e-mail cadastrado.
+              </p>
+            </div>
             {/* Google Sign-In */}
             <button
               type="button"
@@ -479,33 +549,42 @@ export function AuthFlowScreen({
      ======================= */
   if (mode === 'forgot') {
     return (
-      <div className="flex min-h-full flex-col bg-[#F4F6F8]">
-        <header className="bg-[#0F2942] px-5 pt-5 pb-6 text-white">
-          <button
-            type="button"
-            onClick={() => setMode('login')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Voltar para o Login
-          </button>
-          <div className="mt-4 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 border border-white/15">
-              <KeyRound className="h-5 w-5 text-orange-400" />
-            </div>
-            <div>
-              <h1 className="font-display text-xl font-extrabold">Recuperar Senha</h1>
-              <p className="text-xs text-slate-300">
-                {resetEmailSent
-                  ? 'Verifique sua caixa de entrada'
-                  : 'Enviaremos um link seguro de redefinição'}
-              </p>
-            </div>
-          </div>
-        </header>
+      <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:min-h-dvh lg:grid-cols-12">
+        <DesktopBrandPanel
+          title="Recupere seu acesso com segurança."
+          subtitle="Enviamos um link temporário para seu e-mail cadastrado para que você defina uma nova senha protegida."
+        />
 
-        <div className="flex-1 p-5">
-          {!resetEmailSent ? (
+        <div className="flex flex-1 flex-col lg:col-span-7">
+          <header className="bg-[#0F2942] px-5 pt-5 pb-6 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
+            <div className="mx-auto w-full max-w-md">
+              <button
+                type="button"
+                onClick={() => setMode('login')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white lg:text-slate-600 lg:hover:text-slate-900"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Voltar para o Login
+              </button>
+              <div className="mt-4 flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 border border-white/15 lg:bg-[#0F2942] lg:border-transparent">
+                  <KeyRound className="h-5 w-5 text-orange-400" />
+                </div>
+                <div>
+                  <h1 className="font-display text-xl font-extrabold">Recuperar Senha</h1>
+                  <p className="text-xs text-slate-300 lg:text-slate-500">
+                    {resetEmailSent
+                      ? 'Verifique sua caixa de entrada'
+                      : 'Enviaremos um link seguro de redefinição'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <div className="flex-1 p-5 lg:flex lg:items-center lg:justify-center">
+            <div className="mx-auto w-full max-w-md">
+              {!resetEmailSent ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
               <p className="text-xs leading-relaxed text-slate-600">
                 Informe o <strong>e-mail</strong> cadastrado na sua conta. Você receberá um link
@@ -562,6 +641,8 @@ export function AuthFlowScreen({
               </button>
             </div>
           )}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -572,24 +653,33 @@ export function AuthFlowScreen({
      ======================= */
   if (mode === 'reset') {
     return (
-      <div className="flex min-h-full flex-col bg-[#F4F6F8]">
-        <header className="bg-[#0F2942] px-5 pt-5 pb-6 text-white">
-          <button
-            type="button"
-            onClick={() => setMode('login')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Login
-          </button>
-          <h1 className="mt-4 font-display text-xl font-extrabold">Redefinir Senha</h1>
-          <p className="mt-1 text-xs text-slate-300">
-            Crie uma senha forte para proteger sua conta e sua carteira.
-          </p>
-        </header>
+      <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:min-h-dvh lg:grid-cols-12">
+        <DesktopBrandPanel
+          title="Defina uma nova senha forte."
+          subtitle="Sua conta protege suas negociações, contratos em custódia e saldo da carteira."
+        />
 
-        <div className="flex-1 p-5">
-          {resetDone ? (
+        <div className="flex flex-1 flex-col lg:col-span-7">
+          <header className="bg-[#0F2942] px-5 pt-5 pb-6 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
+            <div className="mx-auto w-full max-w-md">
+              <button
+                type="button"
+                onClick={() => setMode('login')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white lg:text-slate-600 lg:hover:text-slate-900"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Login
+              </button>
+              <h1 className="mt-4 font-display text-xl font-extrabold">Redefinir Senha</h1>
+              <p className="mt-1 text-xs text-slate-300 lg:text-slate-500">
+                Crie uma senha forte para proteger sua conta e sua carteira.
+              </p>
+            </div>
+          </header>
+
+          <div className="flex-1 p-5 lg:flex lg:items-center lg:justify-center">
+            <div className="mx-auto w-full max-w-md">
+              {resetDone ? (
             <div className="rounded-2xl border border-emerald-200 bg-white p-6 text-center space-y-3">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                 <CheckCircle2 className="h-8 w-8" />
@@ -689,6 +779,8 @@ export function AuthFlowScreen({
               </button>
             </div>
           )}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -698,64 +790,76 @@ export function AuthFlowScreen({
      4. CADASTRO / COMPLETAR PERFIL GOOGLE (3 ETAPAS)
      ======================= */
   return (
-    <div className="flex min-h-full flex-col bg-[#F4F6F8]">
-      <header className="sticky top-0 z-20 bg-[#0F2942] px-4 pt-4 pb-4 text-white">
-        <div className="flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => {
-              if (regStep === 1) {
-                if (isOAuthCompletion) {
-                  onSignOutOAuth?.();
-                } else {
-                  setMode('login');
-                }
-              } else {
-                setRegStep((s) => (s === 3 ? 2 : 1));
-              }
-            }}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {regStep === 1 ? (isOAuthCompletion ? 'Sair' : 'Login') : 'Voltar'}
-          </button>
-          <span className="text-[11px] font-bold text-orange-300 tabular-nums">
-            Etapa {regStep} de 3
-          </span>
-        </div>
+    <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:min-h-dvh lg:grid-cols-12">
+      <DesktopBrandPanel
+        title="Crie seu perfil profissional em 3 passos."
+        subtitle="Informe se atua como técnico autônomo ou empresa/equipe, destaque suas especialidades em segurança eletrônica e anexe seus certificados NR-10/NR-35."
+      />
 
-        <h1 className="mt-2.5 font-display text-lg font-extrabold">
-          {regStep === 1 &&
-            (isOAuthCompletion ? 'Complete seu Perfil Profissional' : 'Tipo de Conta & Dados')}
-          {regStep === 2 && 'Áreas de Atuação & Tags'}
-          {regStep === 3 && 'Certificados & Verificação'}
-        </h1>
-
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {[
-            { num: 1, label: '1. Conta' },
-            { num: 2, label: '2. Atuação' },
-            { num: 3, label: '3. Certificados' },
-          ].map((s) => (
-            <div key={s.num}>
-              <div
-                className={`h-1.5 rounded-full transition-colors ${
-                  regStep >= s.num ? 'bg-[#EA580C]' : 'bg-white/20'
-                }`}
-              />
-              <p
-                className={`mt-1 text-[10px] font-semibold ${
-                  regStep >= s.num ? 'text-white' : 'text-slate-400'
-                }`}
+      <div className="flex flex-1 flex-col lg:col-span-7 lg:h-dvh lg:overflow-y-auto">
+        <header className="sticky top-0 z-20 bg-[#0F2942] px-4 pt-4 pb-4 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
+          <div className="mx-auto w-full max-w-xl">
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => {
+                  if (regStep === 1) {
+                    if (isOAuthCompletion) {
+                      onSignOutOAuth?.();
+                    } else {
+                      setMode('login');
+                    }
+                  } else {
+                    setRegStep((s) => (s === 3 ? 2 : 1));
+                  }
+                }}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 hover:text-white lg:text-slate-600 lg:hover:text-slate-900"
               >
-                {s.label}
-              </p>
+                <ArrowLeft className="h-4 w-4" />
+                {regStep === 1 ? (isOAuthCompletion ? 'Sair' : 'Login') : 'Voltar'}
+              </button>
+              <span className="text-[11px] font-bold text-orange-300 lg:text-[#EA580C] tabular-nums">
+                Etapa {regStep} de 3
+              </span>
             </div>
-          ))}
-        </div>
-      </header>
 
-      <div className="flex-1 shrink-0 space-y-4 p-4 pb-10">
+            <h1 className="mt-2.5 font-display text-lg font-extrabold">
+              {regStep === 1 &&
+                (isOAuthCompletion
+                  ? 'Complete seu Perfil Profissional'
+                  : 'Tipo de Conta & Dados')}
+              {regStep === 2 && 'Áreas de Atuação & Tags'}
+              {regStep === 3 && 'Certificados & Verificação'}
+            </h1>
+
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {[
+                { num: 1, label: '1. Conta' },
+                { num: 2, label: '2. Atuação' },
+                { num: 3, label: '3. Certificados' },
+              ].map((s) => (
+                <div key={s.num}>
+                  <div
+                    className={`h-1.5 rounded-full transition-colors ${
+                      regStep >= s.num ? 'bg-[#EA580C]' : 'bg-white/20 lg:bg-slate-200'
+                    }`}
+                  />
+                  <p
+                    className={`mt-1 text-[10px] font-semibold ${
+                      regStep >= s.num
+                        ? 'text-white lg:text-[#0F2942]'
+                        : 'text-slate-400'
+                    }`}
+                  >
+                    {s.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        <div className="mx-auto w-full max-w-xl flex-1 shrink-0 space-y-4 p-4 pb-10 lg:px-6 lg:py-6">
         {regStep === 1 && (
           <>
             {!isOAuthCompletion && (
@@ -1238,44 +1342,47 @@ export function AuthFlowScreen({
         )}
       </div>
 
-      <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 safe-bottom space-y-2">
-        {regError && (
-          <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-            {regError}
-          </p>
-        )}
-        {regStep === 1 ? (
-          <button
-            type="button"
-            onClick={handleAdvanceStep1}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#C2410C]"
-          >
-            Continuar para Etapa 2
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        ) : regStep === 2 ? (
-          <button
-            type="button"
-            onClick={() => {
-              setRegError('');
-              setRegStep(3);
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#C2410C]"
-          >
-            Continuar para Etapa 3
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={handleFinishRegistration}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60"
-          >
-            <ShieldCheck className="h-4.5 w-4.5" />
-            {submitting ? 'Salvando no Supabase...' : 'Finalizar Cadastro e Entrar'}
-          </button>
-        )}
+      <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 safe-bottom">
+        <div className="mx-auto w-full max-w-xl space-y-2">
+          {regError && (
+            <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+              {regError}
+            </p>
+          )}
+          {regStep === 1 ? (
+            <button
+              type="button"
+              onClick={handleAdvanceStep1}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#C2410C]"
+            >
+              Continuar para Etapa 2
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          ) : regStep === 2 ? (
+            <button
+              type="button"
+              onClick={() => {
+                setRegError('');
+                setRegStep(3);
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#C2410C]"
+            >
+              Continuar para Etapa 3
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleFinishRegistration}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60"
+            >
+              <ShieldCheck className="h-4.5 w-4.5" />
+              {submitting ? 'Salvando no Supabase...' : 'Finalizar Cadastro e Entrar'}
+            </button>
+          )}
+        </div>
+      </div>
       </div>
     </div>
   );

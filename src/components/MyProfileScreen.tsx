@@ -39,9 +39,9 @@ export function MyProfileScreen({
   const [techsDraft, setTechsDraft] = useState(currentUser.availableTechnicians ?? 1);
 
   return (
-    <div className="flex flex-col pb-4">
-      <header className="border-b border-slate-200 bg-white px-4 pt-5 pb-4">
-        <div className="flex items-start gap-3.5">
+    <div className="flex flex-col pb-6">
+      <header className="border-b border-slate-200 bg-white px-4 pt-5 pb-4 lg:px-8 lg:py-6">
+        <div className="mx-auto flex w-full max-w-6xl items-start gap-3.5">
           <div
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-extrabold text-white"
             style={{ backgroundColor: currentUser.avatarBg }}
@@ -71,8 +71,9 @@ export function MyProfileScreen({
         </div>
       </header>
 
-      <div className="space-y-4 p-4">
-        {/* Dual Reputation Summary */}
+      <div className="mx-auto w-full max-w-6xl space-y-4 p-4 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0 lg:px-8 lg:py-6">
+        <div className="space-y-4 lg:col-span-5">
+          {/* Dual Reputation Summary */}
         <section className="grid grid-cols-2 gap-2.5">
           <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
             <p className="flex items-center gap-1 text-[11px] font-bold text-[#0F2942]">
@@ -142,7 +143,9 @@ export function MyProfileScreen({
             </button>
           </div>
         </section>
+        </div>
 
+        <div className="space-y-4 lg:col-span-7">
         {/* Specialties, Segments & Certificates Summary */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -239,7 +242,7 @@ export function MyProfileScreen({
         </section>
 
         {/* Account Session Sign Out */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-2">
+        <section className="rounded-2xl border border-slate-200 bg-white p-2 lg:hidden">
           <button
             type="button"
             onClick={onSignOut}
@@ -252,6 +255,7 @@ export function MyProfileScreen({
             <ChevronRight className="h-4 w-4 text-rose-400" />
           </button>
         </section>
+        </div>
       </div>
 
       {/* Edit Rate Modal */}

@@ -3,6 +3,7 @@ import { AgendaScreen } from './components/AgendaScreen';
 import { AuthFlowScreen, AuthMode } from './components/AuthFlowScreen';
 import { BottomNav } from './components/BottomNav';
 import { CreateProposalSheet } from './components/CreateProposalSheet';
+import { DesktopSidebar } from './components/DesktopSidebar';
 import { ExploreScreen } from './components/ExploreScreen';
 import { MyProfileScreen } from './components/MyProfileScreen';
 import { NegotiationRoomScreen } from './components/NegotiationRoomScreen';
@@ -819,11 +820,37 @@ export function App() {
   };
 
   const showBottomNav = view.kind === 'tab' && Boolean(currentUser);
+  const showDesktopSidebar =
+    Boolean(currentUser) && view.kind !== 'splash' && view.kind !== 'auth';
+
+  const activeNavTab: MainTab =
+    view.kind === 'tab'
+      ? view.tab
+      : view.kind === 'profile'
+      ? view.returnTab
+      : view.kind === 'proposal'
+      ? 'explorar'
+      : view.kind === 'negotiation'
+      ? 'negociacoes'
+      : view.kind === 'order'
+      ? 'agenda'
+      : 'explorar';
 
   return (
-    <div className="min-h-dvh w-full bg-[#DCE3EB] sm:flex sm:flex-col sm:items-center sm:justify-center sm:py-4">
-      <main className="relative flex min-h-dvh w-full flex-col bg-[#F4F6F8] sm:h-[844px] sm:min-h-0 sm:max-w-[430px] sm:overflow-hidden sm:rounded-[34px] sm:border-[6px] sm:border-[#0F2942] sm:shadow-2xl">
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto no-scrollbar">
+    <div className="flex min-h-dvh w-full bg-[#F4F6F8]">
+      {showDesktopSidebar && currentUser && (
+        <DesktopSidebar
+          activeTab={activeNavTab}
+          onChange={(tab) => setView({ kind: 'tab', tab })}
+          currentUser={currentUser}
+          pendingNegotiations={pendingNegotiationsCount}
+          activeOrders={activeOrdersCount}
+          onSignOut={handleSignOut}
+        />
+      )}
+
+      <main className="relative flex min-h-dvh min-w-0 flex-1 flex-col bg-[#F4F6F8] lg:h-dvh lg:overflow-hidden">
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto">
           {renderScreen()}
         </div>
 
@@ -837,7 +864,7 @@ export function App() {
         )}
 
         {toast && (
-          <div className="pointer-events-none absolute right-4 bottom-20 left-4 z-50 flex justify-center">
+          <div className="pointer-events-none fixed right-4 bottom-20 left-4 z-50 flex justify-center lg:bottom-6 lg:left-auto lg:right-6">
             <div className="rounded-xl bg-[#0F2942] px-4 py-2.5 text-center text-xs font-semibold text-white shadow-lg border border-white/10">
               {toast}
             </div>

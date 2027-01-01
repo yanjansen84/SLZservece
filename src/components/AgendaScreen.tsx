@@ -73,11 +73,11 @@ export function AgendaScreen({
   };
 
   return (
-    <div className="flex flex-col pb-4">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 pt-4 pb-3">
-        <div className="flex items-center justify-between">
+    <div className="flex flex-col pb-6">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 pt-4 pb-3 lg:px-8 lg:py-4">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-lg font-extrabold text-[#0F2942]">
+            <h1 className="font-display text-lg font-extrabold text-[#0F2942] lg:text-xl">
               Agenda & Disponibilidade
             </h1>
             <p className="text-xs text-slate-500">
@@ -87,17 +87,17 @@ export function AgendaScreen({
           <button
             type="button"
             onClick={onGoExplore}
-            className="shrink-0 whitespace-nowrap rounded-xl bg-[#0F2942] px-3 py-2 text-[11px] font-bold text-white"
+            className="shrink-0 whitespace-nowrap rounded-xl bg-[#0F2942] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#163A5C]"
           >
             + Contratar
           </button>
         </div>
       </header>
 
-      <div className="space-y-4 p-4">
+      <div className="mx-auto w-full max-w-6xl space-y-4 p-4 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0 lg:px-8 lg:py-6">
         {/* Live Availability Control Card */}
         <section
-          className={`rounded-2xl border p-4 transition ${
+          className={`rounded-2xl border p-4 transition lg:col-span-5 lg:p-5 ${
             currentUser.availableToday
               ? 'border-emerald-300 bg-emerald-50/50'
               : 'border-slate-200 bg-white'
@@ -247,7 +247,7 @@ export function AgendaScreen({
         </section>
 
         {/* Active Services / Obras */}
-        <section>
+        <section className="lg:col-span-7">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-sm font-extrabold text-slate-900">
               Ordens de Serviço (OS)

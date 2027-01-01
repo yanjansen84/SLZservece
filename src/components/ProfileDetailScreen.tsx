@@ -70,37 +70,40 @@ export function ProfileDetailScreen({
   return (
     <div className="flex min-h-full flex-col bg-[#F4F6F8]">
       {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4.5 w-4.5" />
-          Voltar
-        </button>
-        <span className="font-display text-sm font-bold text-slate-900">
-          Perfil Profissional
-        </span>
-        {!isOwnProfile ? (
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:px-8">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
           <button
             type="button"
-            onClick={() => onToggleFavorite(profile.id)}
-            aria-label="Favoritar parceiro"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-slate-900"
           >
-            <Heart
-              className={`h-5 w-5 ${
-                profile.isFavorite ? 'fill-rose-500 text-rose-500' : 'text-slate-400'
-              }`}
-            />
+            <ArrowLeft className="h-4.5 w-4.5" />
+            Voltar
           </button>
-        ) : (
-          <span className="w-8" />
-        )}
+          <span className="font-display text-sm font-bold text-slate-900 lg:text-base">
+            Perfil Profissional
+          </span>
+          {!isOwnProfile ? (
+            <button
+              type="button"
+              onClick={() => onToggleFavorite(profile.id)}
+              aria-label="Favoritar parceiro"
+              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            >
+              <Heart
+                className={`h-5 w-5 ${
+                  profile.isFavorite ? 'fill-rose-500 text-rose-500' : 'text-slate-400'
+                }`}
+              />
+            </button>
+          ) : (
+            <span className="w-8" />
+          )}
+        </div>
       </header>
 
-      <div className="flex-1 space-y-3 p-4 pb-28">
+      <div className="mx-auto w-full max-w-6xl flex-1 p-4 pb-28 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:px-8 lg:py-6 lg:pb-10">
+        <div className="space-y-3.5 lg:col-span-8">
         {/* Identity Card */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-start gap-3.5">
@@ -372,7 +375,7 @@ export function ProfileDetailScreen({
 
           <div className="p-4">
             {activeTab === 'portfolio' && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {profile.portfolio.map((item) => (
                   <button
                     key={item.id}
@@ -551,11 +554,61 @@ export function ProfileDetailScreen({
             )}
           </div>
         </section>
+        </div>
+
+        {/* Desktop Right Sticky Action Sidebar */}
+        {!isOwnProfile && (
+          <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-20">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Resumo da Contratação
+                </p>
+                <p className="mt-1 text-sm font-bold text-slate-900">{selectedOffer.label}</p>
+                <p className="mt-1 font-display text-2xl font-extrabold text-[#0F2942] tabular-nums">
+                  {formatBRL(selectedOffer.dailyRate)}
+                  <span className="ml-1 text-xs font-normal text-slate-500">/ dia</span>
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs tabular-nums space-y-1">
+                <div className="flex justify-between text-slate-600">
+                  <span>Diária negociável</span>
+                  <span className="font-semibold text-slate-900">
+                    {formatBRL(split.dailyRate)}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>Taxa de serviço (5%)</span>
+                  <span>+ {formatBRL(split.contractorFee)}</span>
+                </div>
+                <div className="flex justify-between border-t border-slate-200 pt-1.5 font-extrabold text-[#0F2942]">
+                  <span>Total em custódia</span>
+                  <span>{formatBRL(split.contractorTotal)}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onOpenProposal(profile, selectedOffer)}
+                className="w-full rounded-xl bg-[#EA580C] px-4 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#C2410C] active:scale-[0.99] transition"
+              >
+                {isCompanyWithFlexibleTeam
+                  ? selectedTechCount === maxTechs && maxTechs > 1
+                    ? `Propor Equipe (${maxTechs})`
+                    : `Propor p/ ${selectedTechCount} ${
+                        selectedTechCount === 1 ? 'Técnico' : 'Técnicos'
+                      }`
+                  : 'Propor Diária / Negociar'}
+              </button>
+            </div>
+          </aside>
+        )}
       </div>
 
-      {/* Sticky Bottom Proposal Bar */}
+      {/* Mobile Sticky Bottom Proposal Bar */}
       {!isOwnProfile && (
-        <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white px-4 py-3 shadow-md safe-bottom">
+        <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white px-4 py-3 shadow-md safe-bottom lg:hidden">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-[10px] font-semibold uppercase text-slate-500">

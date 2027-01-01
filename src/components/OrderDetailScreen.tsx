@@ -103,22 +103,24 @@ export function OrderDetailScreen({
 
   return (
     <div className="flex min-h-full flex-col bg-[#F4F6F8]">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700"
-        >
-          <ArrowLeft className="h-4.5 w-4.5" />
-          Voltar
-        </button>
-        <span className="font-display text-sm font-bold text-slate-900">
-          {order.osCode} · Em Campo
-        </span>
-        <span className="w-12" />
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 lg:px-8">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700"
+          >
+            <ArrowLeft className="h-4.5 w-4.5" />
+            Voltar
+          </button>
+          <span className="font-display text-sm font-bold text-slate-900 lg:text-base">
+            {order.osCode} · Em Campo
+          </span>
+          <span className="w-12" />
+        </div>
       </header>
 
-      <div className="flex-1 space-y-3.5 p-4 pb-28">
+      <div className="mx-auto w-full max-w-5xl flex-1 space-y-3.5 p-4 pb-28 lg:px-8 lg:py-6">
         {/* Role & Status Banner */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between">
@@ -336,6 +338,7 @@ export function OrderDetailScreen({
       {/* Contextual Bottom CTA */}
       {order.status !== 'concluido' && order.status !== 'em_mediacao' && (
         <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 safe-bottom">
+          <div className="mx-auto w-full max-w-5xl lg:px-4">
           {!iAmContractor ? (
             order.status === 'confirmado' || order.status === 'a_caminho' ? (
               <button
@@ -367,6 +370,7 @@ export function OrderDetailScreen({
               Confirmar Conclusão & Liberar {formatBRL(split.executorNet)}
             </button>
           )}
+          </div>
         </div>
       )}
 

@@ -58,46 +58,48 @@ export function NegotiationsScreen({
   };
 
   return (
-    <div className="flex flex-col pb-4">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 pt-4 pb-3">
-        <h1 className="font-display text-lg font-extrabold text-[#0F2942]">
-          Negociações & Propostas
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Todas as tratativas de valor com taxa 5% / 5% e custódia protegida.
-        </p>
+    <div className="flex flex-col pb-6">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 pt-4 pb-3 lg:px-8 lg:py-4">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h1 className="font-display text-lg font-extrabold text-[#0F2942] lg:text-xl">
+              Negociações & Propostas
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Todas as tratativas de valor com taxa 5% / 5% e custódia protegida.
+            </p>
+          </div>
 
-        <div className="mt-3 grid grid-cols-3 rounded-xl bg-slate-100 p-1">
-          {[
-            { id: 'todas' as const, label: `Todas (${myThreads.length})` },
-            {
-              id: 'recebidas' as const,
-              label: `Vou Executar (${myThreads.filter((t) => t.executorId === currentUserId).length})`,
-            },
-            {
-              id: 'enviadas' as const,
-              label: `Contratando (${myThreads.filter((t) => t.contractorId === currentUserId).length})`,
-            },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id)}
-              className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
-                filter === tab.id
-                  ? 'bg-white text-[#0F2942] shadow-xs'
-                  : 'text-slate-600'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          <div className="grid grid-cols-3 rounded-xl bg-slate-100 p-1 lg:w-96">
+            {[
+              { id: 'todas' as const, label: `Todas (${myThreads.length})` },
+              {
+                id: 'recebidas' as const,
+                label: `Vou Executar (${myThreads.filter((t) => t.executorId === currentUserId).length})`,
+              },
+              {
+                id: 'enviadas' as const,
+                label: `Contratando (${myThreads.filter((t) => t.contractorId === currentUserId).length})`,
+              },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
+                  filter === tab.id ? 'bg-white text-[#0F2942] shadow-xs' : 'text-slate-600'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
-      <div className="space-y-3 p-4">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-3 p-4 md:grid-cols-2 lg:gap-4 lg:px-8 lg:py-6">
         {visibleThreads.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+          <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
             <MessageSquareText className="mx-auto h-8 w-8 text-slate-300" />
             <p className="mt-2 text-sm font-bold text-slate-800">Nenhuma negociação aqui</p>
             <p className="mt-1 text-xs text-slate-500">
