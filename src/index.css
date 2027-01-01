@@ -23,13 +23,16 @@
   --color-border: #E2E8F0;
 }
 
+:root {
+  --app-height: 100%;
+}
+
 @layer base {
   html,
   body {
-    position: fixed;
-    inset: 0;
     width: 100%;
-    height: 100%;
+    height: var(--app-height, 100%);
+    min-height: var(--app-height, 100%);
     margin: 0;
     padding: 0;
     overflow: hidden;
@@ -42,7 +45,7 @@
   #root {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: var(--app-height, 100%);
     overflow: hidden;
   }
 
@@ -78,10 +81,10 @@
   }
 
   .safe-bottom {
-    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
   }
 
   .safe-bottom-lg {
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
   }
 }

@@ -853,7 +853,8 @@ export function App() {
 
   return (
     <div
-      className={`fixed inset-0 flex h-full w-full overflow-hidden ${
+      style={{ height: 'var(--app-height, 100%)' }}
+      className={`fixed top-0 right-0 left-0 flex w-full overflow-hidden ${
         view.kind === 'splash' ? 'bg-[#0F2942]' : 'bg-[#F4F6F8]'
       }`}
     >

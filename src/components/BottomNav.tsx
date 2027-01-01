@@ -32,7 +32,7 @@ export function BottomNav({
       aria-label="Navegação principal"
       className="shrink-0 z-30 border-t border-slate-200 bg-white safe-bottom lg:hidden"
     >
-      <div className="grid grid-cols-5 px-1 pt-1.5 pb-1">
+      <div className="grid grid-cols-5 px-1 pt-1.5 pb-0.5">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
