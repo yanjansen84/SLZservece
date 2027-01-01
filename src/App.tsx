@@ -836,8 +836,27 @@ export function App() {
       ? 'agenda'
       : 'explorar';
 
+  const isNavyTopView =
+    view.kind === 'splash' ||
+    view.kind === 'auth' ||
+    (view.kind === 'tab' && (view.tab === 'explorar' || view.tab === 'carteira'));
+
+  useEffect(() => {
+    const bg = isNavyTopView ? '#0F2942' : '#FFFFFF';
+    document.documentElement.style.backgroundColor = bg;
+    document.body.style.backgroundColor = bg;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', bg);
+    }
+  }, [isNavyTopView]);
+
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#F4F6F8]">
+    <div
+      className={`fixed inset-0 flex h-full w-full overflow-hidden ${
+        view.kind === 'splash' ? 'bg-[#0F2942]' : 'bg-[#F4F6F8]'
+      }`}
+    >
       {showDesktopSidebar && currentUser && (
         <DesktopSidebar
           activeTab={activeNavTab}
@@ -849,10 +868,21 @@ export function App() {
         />
       )}
 
-      <main className="relative flex h-dvh min-w-0 flex-1 flex-col overflow-hidden bg-[#F4F6F8]">
-        <div ref={scrollContainerRef} className="flex flex-1 min-h-0 flex-col overflow-y-auto">
-          {renderScreen()}
-        </div>
+      <main
+        className={`relative flex h-full min-w-0 flex-1 flex-col overflow-hidden ${
+          view.kind === 'splash' ? 'bg-[#0F2942]' : 'bg-[#F4F6F8]'
+        }`}
+      >
+        {view.kind === 'splash' ? (
+          <div className="h-full w-full overflow-hidden">{renderScreen()}</div>
+        ) : (
+          <div
+            ref={scrollContainerRef}
+            className="flex flex-1 min-h-0 flex-col overflow-y-auto overscroll-y-contain"
+          >
+            {renderScreen()}
+          </div>
+        )}
 
         {showBottomNav && (
           <BottomNav

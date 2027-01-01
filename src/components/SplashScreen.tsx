@@ -26,7 +26,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
   return (
     <div
       onClick={onComplete}
-      className="flex min-h-dvh w-full flex-1 cursor-pointer flex-col items-center justify-between bg-[#0F2942] px-8 safe-top-xl safe-bottom pb-10 text-white select-none"
+      className="flex h-full w-full cursor-pointer flex-col items-center justify-between overflow-hidden bg-[#0F2942] px-8 safe-top-xl safe-bottom-lg text-white select-none"
     >
       <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-slate-300">
         <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />

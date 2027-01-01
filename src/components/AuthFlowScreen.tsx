@@ -392,7 +392,7 @@ export function AuthFlowScreen({
      ======================= */
   if (mode === 'login') {
     return (
-      <div className="flex min-h-full flex-col bg-[#0F2942] text-white lg:grid lg:min-h-dvh lg:grid-cols-12 lg:bg-[#F4F6F8]">
+      <div className="flex min-h-full flex-col bg-[#0F2942] text-white lg:grid lg:h-full lg:grid-cols-12 lg:bg-[#F4F6F8]">
         <DesktopBrandPanel
           title="Contrate e preste serviços em segurança eletrônica com confiança."
           subtitle="A rede operacional que conecta empresas integradoras e técnicos autônomos com negociação estruturada, custódia segura e reputação bilateral."
@@ -549,7 +549,7 @@ export function AuthFlowScreen({
      ======================= */
   if (mode === 'forgot') {
     return (
-      <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:min-h-dvh lg:grid-cols-12">
+      <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:h-full lg:grid-cols-12">
         <DesktopBrandPanel
           title="Recupere seu acesso com segurança."
           subtitle="Enviamos um link temporário para seu e-mail cadastrado para que você defina uma nova senha protegida."
@@ -653,7 +653,7 @@ export function AuthFlowScreen({
      ======================= */
   if (mode === 'reset') {
     return (
-      <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:min-h-dvh lg:grid-cols-12">
+      <div className="flex min-h-full flex-col bg-[#F4F6F8] lg:grid lg:h-full lg:grid-cols-12">
         <DesktopBrandPanel
           title="Defina uma nova senha forte."
           subtitle="Sua conta protege suas negociações, contratos em custódia e saldo da carteira."
@@ -796,7 +796,7 @@ export function AuthFlowScreen({
         subtitle="Informe se atua como técnico autônomo ou empresa/equipe, destaque suas especialidades em segurança eletrônica e anexe seus certificados NR-10/NR-35."
       />
 
-      <div className="flex flex-1 flex-col lg:col-span-7 lg:h-dvh lg:overflow-y-auto">
+      <div className="flex flex-1 flex-col lg:col-span-7 lg:h-full lg:overflow-y-auto">
         <header className="sticky top-0 z-20 bg-[#0F2942] px-4 safe-top pb-4 text-white lg:border-b lg:border-slate-200 lg:bg-white lg:text-slate-900">
           <div className="mx-auto w-full max-w-xl">
             <div className="flex items-center justify-between">

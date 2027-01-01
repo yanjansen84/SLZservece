@@ -25,20 +25,25 @@
 
 @layer base {
   html,
-  body,
-  #root {
-    height: 100%;
+  body {
+    position: fixed;
+    inset: 0;
     width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
-  }
-
-  html,
-  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #0F2942;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
-    background-color: #0F2942;
+  }
+
+  #root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
   }
 
   h1, h2, h3, .font-display {
@@ -50,7 +55,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -66,14 +70,18 @@
   }
 
   .safe-top-lg {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
   }
 
   .safe-top-xl {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 2.25rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
   }
 
   .safe-bottom {
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .safe-bottom-lg {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
   }
 }
