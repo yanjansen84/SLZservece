@@ -69,22 +69,22 @@
 @layer utilities {
   /* iOS PWA Safe-Area Utilities (Dynamic Island, Notch & Home Indicator) */
   .safe-top {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 0.875rem);
+    padding-top: max(0.75rem, calc(env(safe-area-inset-top, 0px) + 0.15rem));
   }
 
   .safe-top-lg {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+    padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
   }
 
   .safe-top-xl {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+    padding-top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
   }
 
   .safe-bottom {
-    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    padding-bottom: max(0.45rem, calc(env(safe-area-inset-bottom, 0px) * 0.5));
   }
 
   .safe-bottom-lg {
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
   }
 }

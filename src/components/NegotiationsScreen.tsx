@@ -59,7 +59,7 @@ export function NegotiationsScreen({
 
   return (
     <div className="flex flex-col pb-6">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 safe-top pb-3 lg:px-8 lg:py-4">
+      <header className="relative z-20 border-b border-slate-200 bg-white px-4 safe-top pb-3 lg:sticky lg:top-0 lg:px-8 lg:py-4">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h1 className="font-display text-lg font-extrabold text-[#0F2942] lg:text-xl">

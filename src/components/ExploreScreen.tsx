@@ -70,7 +70,7 @@ export function ExploreScreen({
   return (
     <div className="flex flex-col pb-6">
       {/* Top Header */}
-      <header className="sticky top-0 z-20 bg-[#0F2942] px-4 safe-top pb-3 text-white shadow-xs lg:border-b lg:border-slate-200 lg:bg-white lg:px-8 lg:py-4 lg:text-slate-900">
+      <header className="relative z-20 bg-[#0F2942] px-4 safe-top pb-3 text-white shadow-xs lg:sticky lg:top-0 lg:border-b lg:border-slate-200 lg:bg-white lg:px-8 lg:py-4 lg:text-slate-900">
         <div className="mx-auto w-full max-w-6xl">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 lg:hidden">

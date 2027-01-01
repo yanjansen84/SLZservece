@@ -32,7 +32,7 @@ export function BottomNav({
       aria-label="Navegação principal"
       className="shrink-0 z-30 border-t border-slate-200 bg-white safe-bottom lg:hidden"
     >
-      <div className="grid grid-cols-5 px-1 pt-1.5 pb-0.5">
+      <div className="grid grid-cols-5 px-1 pt-1 pb-0">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -41,7 +41,7 @@ export function BottomNav({
               key={item.id}
               type="button"
               onClick={() => onChange(item.id)}
-              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 transition-colors ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 transition-colors ${
                 isActive ? 'text-[#0F2942]' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
