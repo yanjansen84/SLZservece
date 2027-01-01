@@ -1,0 +1,18 @@
+{
+  "name": "SLZ Service — Segurança Eletrônica",
+  "short_name": "SLZ Service",
+  "description": "Plataforma de contratação, negociação e parceria entre técnicos e empresas de segurança eletrônica.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F8",
+  "theme_color": "#0F2942",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
