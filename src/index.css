@@ -67,17 +67,17 @@
 }
 
 @layer utilities {
-  /* iOS PWA Safe-Area Utilities (Dynamic Island, Notch & Home Indicator) */
+  /* Safe-area padrão (iOS sem blur / Android / Desktop) */
   .safe-top {
-    padding-top: max(0.75rem, calc(env(safe-area-inset-top, 0px) + 0.15rem));
+    padding-top: max(0.875rem, env(safe-area-inset-top, 0px));
   }
 
   .safe-top-lg {
-    padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+    padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
   }
 
   .safe-top-xl {
-    padding-top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+    padding-top: max(1.75rem, env(safe-area-inset-top, 0px));
   }
 
   .safe-bottom {
@@ -87,4 +87,17 @@
   .safe-bottom-lg {
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
   }
+}
+
+/* Fallback automático caso o usuário ainda esteja com o ícone antigo em cache (black-translucent) */
+html[data-ios-translucent="true"] .safe-top {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.85rem);
+}
+
+html[data-ios-translucent="true"] .safe-top-lg {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2rem);
+}
+
+html[data-ios-translucent="true"] .safe-top-xl {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2rem);
 }
