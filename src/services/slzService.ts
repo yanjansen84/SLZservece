@@ -692,6 +692,44 @@ export async function updateNegotiationInSupabase(
   if (error) throw new Error(sanitizeErrorMessage(error.message));
 }
 
+export interface PixChargeResponse {
+  paymentId: string;
+  amount: number;
+  pixCopyPaste: string;
+  qrCodeImage: string | null;
+  expirationDate: string | null;
+}
+
+export async function createAsaasPixChargeInSupabase(
+  negotiationId: string,
+  cpfCnpjOverride?: string
+): Promise<PixChargeResponse> {
+  if (!supabase) throw new Error('Serviço indisponível.');
+  const { data, error } = await supabase.functions.invoke('asaas-create-pix', {
+    body: { negotiationId, cpfCnpjOverride: cpfCnpjOverride || undefined },
+  });
+
+  if (error) {
+    let message = 'Não foi possível gerar o Pix no Asaas.';
+    let code = '';
+    try {
+      const ctx = (error as { context?: Response }).context;
+      if (ctx) {
+        const errBody = await ctx.json();
+        if (errBody?.error) message = errBody.error;
+        if (errBody?.code) code = errBody.code;
+      }
+    } catch {
+      // fallback
+    }
+    const err = new Error(message) as Error & { code?: string };
+    err.code = code;
+    throw err;
+  }
+
+  return data as PixChargeResponse;
+}
+
 export async function confirmEscrowInSupabase(
   negotiationId: string,
   paidWith: 'pix' | 'carteira' | 'cartao'
@@ -761,20 +799,27 @@ export async function releaseOrderPaymentInSupabase(orderId: string): Promise<vo
 }
 
 export async function requestPixWithdrawalInSupabase(
-  userId: string,
+  _userId: string,
   amount: number,
   pixKey: string
 ): Promise<void> {
   if (!supabase) throw new Error('Serviço indisponível.');
-  await supabase
-    .from('profile_private_settings')
-    .upsert({ profile_id: userId, pix_key: pixKey.trim() });
-
-  const { error } = await supabase.rpc('request_pix_withdrawal', {
-    p_amount: amount,
-    p_pix_key: pixKey.trim(),
+  const { error } = await supabase.functions.invoke('asaas-withdraw-pix', {
+    body: { amount, pixKey: pixKey.trim() },
   });
-  if (error) throw new Error(sanitizeErrorMessage(error.message));
+  if (error) {
+    let message = 'Não foi possível solicitar o saque Pix via Asaas.';
+    try {
+      const ctx = (error as { context?: Response }).context;
+      if (ctx) {
+        const errBody = await ctx.json();
+        if (errBody?.error) message = errBody.error;
+      }
+    } catch {
+      // fallback
+    }
+    throw new Error(message);
+  }
 }
 
 export async function submitReviewInSupabase(params: {

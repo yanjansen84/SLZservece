@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  Check,
   CheckCircle2,
+  Copy,
   CreditCard,
   DollarSign,
+  Loader2,
   Lock,
   QrCode,
   Send,
@@ -13,6 +16,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import { PixChargeResponse } from '../services/slzService';
 import { NegotiationThread, ProfessionalProfile } from '../types';
 import { calculateSplitFees, containsBlockedContact, formatBRL } from '../utils/finance';
 
@@ -27,7 +31,8 @@ interface NegotiationRoomScreenProps {
   onSendCounterProposal: (threadId: string, newAmount: number, note: string) => void;
   onAcceptProposal: (threadId: string) => void;
   onRejectProposal: (threadId: string) => void;
-  onPayEscrow: (threadId: string, method: 'pix' | 'carteira' | 'cartao') => void;
+  onCreatePixCharge: (threadId: string, cpfCnpj?: string) => Promise<PixChargeResponse>;
+  onPayWithWallet: (threadId: string) => Promise<void>;
   onGoToOrder: (osCode: string) => void;
 }
 
@@ -42,7 +47,8 @@ export function NegotiationRoomScreen({
   onSendCounterProposal,
   onAcceptProposal,
   onRejectProposal,
-  onPayEscrow,
+  onCreatePixCharge,
+  onPayWithWallet,
   onGoToOrder,
 }: NegotiationRoomScreenProps) {
   const iAmContractor = thread.contractorId === currentUserId;
@@ -55,11 +61,58 @@ export function NegotiationRoomScreen({
   const [counterNote, setCounterNote] = useState('');
 
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<'pix' | 'carteira' | 'cartao'>(
+  const [paymentMethod, setPaymentMethod] = useState<'pix' | 'carteira'>(
     walletBalance >= split.contractorTotal ? 'carteira' : 'pix'
   );
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const [needCpfCnpj, setNeedCpfCnpj] = useState(false);
+  const [cpfCnpjInput, setCpfCnpjInput] = useState('');
+  const [pixCharge, setPixCharge] = useState<PixChargeResponse | null>(null);
+  const [copiedPix, setCopiedPix] = useState(false);
 
   const isPaid = thread.status === 'pago_em_custodia';
+
+  useEffect(() => {
+    if (isPaid && showCheckoutModal) {
+      setShowCheckoutModal(false);
+      setPixCharge(null);
+    }
+  }, [isPaid, showCheckoutModal]);
+
+  const handleCheckoutConfirm = async () => {
+    setCheckoutError('');
+    try {
+      setCheckoutLoading(true);
+      if (paymentMethod === 'carteira') {
+        await onPayWithWallet(thread.id);
+        setShowCheckoutModal(false);
+      } else {
+        const res = await onCreatePixCharge(thread.id, cpfCnpjInput.trim() || undefined);
+        setPixCharge(res);
+        setNeedCpfCnpj(false);
+      }
+    } catch (err) {
+      const e = err as Error & { code?: string };
+      if (e.code === 'CPF_CNPJ_REQUIRED') {
+        setNeedCpfCnpj(true);
+      }
+      setCheckoutError(e.message || 'Erro ao iniciar pagamento.');
+    } finally {
+      setCheckoutLoading(false);
+    }
+  };
+
+  const handleCopyPix = async () => {
+    if (!pixCharge?.pixCopyPaste) return;
+    try {
+      await navigator.clipboard.writeText(pixCharge.pixCopyPaste);
+      setCopiedPix(true);
+      setTimeout(() => setCopiedPix(false), 2200);
+    } catch {
+      // fallback
+    }
+  };
   const isRejected = thread.status === 'recusado';
   const isMyTurnToRespond =
     (iAmContractor && thread.status === 'aguardando_contratante') ||
@@ -513,96 +566,174 @@ export function NegotiationRoomScreen({
               </div>
             </div>
 
-            <p className="mt-4 text-xs font-bold text-slate-800">Forma de Pagamento</p>
-            <div className="mt-2 space-y-2">
-              <button
-                type="button"
-                disabled={walletBalance < split.contractorTotal}
-                onClick={() => setPaymentMethod('carteira')}
-                className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
-                  paymentMethod === 'carteira'
-                    ? 'border-[#0F2942] bg-[#0F2942]/[0.04]'
-                    : 'border-slate-200'
-                } ${walletBalance < split.contractorTotal ? 'cursor-not-allowed opacity-50' : ''}`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Wallet className="h-5 w-5 text-emerald-600" />
-                  <div>
-                    <p className="text-xs font-bold text-slate-900">Usar Saldo da Carteira</p>
-                    <p className="text-[11px] text-slate-500 tabular-nums">
-                      Disponível: {formatBRL(walletBalance)}
-                      {walletBalance < split.contractorTotal && ' (insuficiente)'}
-                    </p>
+            {pixCharge ? (
+              <div className="mt-4 space-y-3 text-center">
+                {pixCharge.qrCodeImage && (
+                  <div className="mx-auto inline-block rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
+                    <img
+                      src={`data:image/png;base64,${pixCharge.qrCodeImage}`}
+                      alt="QR Code Pix Asaas"
+                      className="h-44 w-44 object-contain"
+                    />
                   </div>
-                </div>
-                <span
-                  className={`h-4 w-4 rounded-full border-2 ${
-                    paymentMethod === 'carteira'
-                      ? 'border-[#EA580C] bg-[#EA580C]'
-                      : 'border-slate-300'
-                  }`}
-                />
-              </button>
+                )}
 
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('pix')}
-                className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
-                  paymentMethod === 'pix'
-                    ? 'border-[#0F2942] bg-[#0F2942]/[0.04]'
-                    : 'border-slate-200'
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <QrCode className="h-5 w-5 text-[#0F2942]" />
-                  <div>
-                    <p className="text-xs font-bold text-slate-900">Pix Instantâneo</p>
-                    <p className="text-[11px] text-slate-500">
-                      Confirmação na hora via intermediadora
-                    </p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-left">
+                  <p className="text-[10px] font-bold uppercase text-slate-500">
+                    Pix Copia e Cola (Asaas)
+                  </p>
+                  <p className="mt-1 truncate font-mono text-[11px] text-slate-700">
+                    {pixCharge.pixCopyPaste}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyPix}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F2942] py-3 text-xs font-bold text-white hover:bg-[#163A5C]"
+                >
+                  {copiedPix ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-400" />
+                      Código Pix copiado!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" />
+                      Copiar Código Pix
+                    </>
+                  )}
+                </button>
+
+                <div className="flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-2.5 text-[11px] font-semibold text-emerald-800">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-600" />
+                  Aguardando confirmação automática do Pix pelo Asaas...
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="mt-4 text-xs font-bold text-slate-800">Forma de Pagamento</p>
+                <div className="mt-2 space-y-2">
+                  <button
+                    type="button"
+                    disabled={walletBalance < split.contractorTotal}
+                    onClick={() => setPaymentMethod('carteira')}
+                    className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
+                      paymentMethod === 'carteira'
+                        ? 'border-[#0F2942] bg-[#0F2942]/[0.04]'
+                        : 'border-slate-200'
+                    } ${walletBalance < split.contractorTotal ? 'cursor-not-allowed opacity-50' : ''}`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Wallet className="h-5 w-5 text-emerald-600" />
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">Usar Saldo da Carteira</p>
+                        <p className="text-[11px] text-slate-500 tabular-nums">
+                          Disponível: {formatBRL(walletBalance)}
+                          {walletBalance < split.contractorTotal && ' (insuficiente)'}
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`h-4 w-4 rounded-full border-2 ${
+                        paymentMethod === 'carteira'
+                          ? 'border-[#EA580C] bg-[#EA580C]'
+                          : 'border-slate-300'
+                      }`}
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('pix')}
+                    className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
+                      paymentMethod === 'pix'
+                        ? 'border-[#0F2942] bg-[#0F2942]/[0.04]'
+                        : 'border-slate-200'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <QrCode className="h-5 w-5 text-[#0F2942]" />
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">Pix Instantâneo (Asaas)</p>
+                        <p className="text-[11px] text-slate-500">
+                          QR Code + confirmação automática em segundos
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`h-4 w-4 rounded-full border-2 ${
+                        paymentMethod === 'pix'
+                          ? 'border-[#EA580C] bg-[#EA580C]'
+                          : 'border-slate-300'
+                      }`}
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled
+                    className="flex w-full cursor-not-allowed items-center justify-between rounded-xl border border-slate-200 p-3 text-left opacity-55"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <CreditCard className="h-5 w-5 text-slate-500" />
+                      <div>
+                        <p className="text-xs font-bold text-slate-700">Cartão de Crédito</p>
+                        <p className="text-[11px] text-slate-500">Em breve via intermediadora</p>
+                      </div>
+                    </div>
+                    <span className="h-4 w-4 rounded-full border-2 border-slate-300" />
+                  </button>
+                </div>
+
+                {needCpfCnpj && paymentMethod === 'pix' && (
+                  <div className="mt-3">
+                    <label className="block text-xs font-bold text-slate-700">
+                      CPF ou CNPJ do pagador (obrigatório no Asaas)
+                    </label>
+                    <input
+                      type="text"
+                      value={cpfCnpjInput}
+                      onChange={(e) => setCpfCnpjInput(e.target.value)}
+                      placeholder="000.000.000-00 ou 00.000.000/0001-00"
+                      className="mt-1 w-full rounded-xl border border-[#0F2942] px-3 py-2 text-xs tabular-nums text-slate-900"
+                    />
                   </div>
+                )}
+
+                {checkoutError && (
+                  <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                    {checkoutError}
+                  </p>
+                )}
+
+                <div className="mt-3 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-[11px] text-emerald-900">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>
+                    O valor fica retido em custódia segura e só é liberado após o check-out e sua
+                    confirmação da conclusão do serviço.
+                  </span>
                 </div>
-                <span
-                  className={`h-4 w-4 rounded-full border-2 ${
-                    paymentMethod === 'pix' ? 'border-[#EA580C] bg-[#EA580C]' : 'border-slate-300'
-                  }`}
-                />
-              </button>
 
-              <button
-                type="button"
-                disabled
-                className="flex w-full cursor-not-allowed items-center justify-between rounded-xl border border-slate-200 p-3 text-left opacity-55"
-              >
-                <div className="flex items-center gap-2.5">
-                  <CreditCard className="h-5 w-5 text-slate-500" />
-                  <div>
-                    <p className="text-xs font-bold text-slate-700">Cartão de Crédito</p>
-                    <p className="text-[11px] text-slate-500">Em breve via intermediadora</p>
-                  </div>
-                </div>
-                <span className="h-4 w-4 rounded-full border-2 border-slate-300" />
-              </button>
-            </div>
-
-            <div className="mt-3 flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-[11px] text-emerald-900">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-              <span>
-                O valor fica retido em subconta da intermediadora e só é liberado após o check-out e
-                sua confirmação da conclusão do serviço.
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                onPayEscrow(thread.id, paymentMethod);
-                setShowCheckoutModal(false);
-              }}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] py-3.5 text-sm font-bold text-white hover:bg-[#C2410C]"
-            >
-              Confirmar e Proteger {formatBRL(split.contractorTotal)}
-            </button>
+                <button
+                  type="button"
+                  disabled={checkoutLoading}
+                  onClick={handleCheckoutConfirm}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] py-3.5 text-sm font-bold text-white hover:bg-[#C2410C] disabled:opacity-60"
+                >
+                  {checkoutLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      {paymentMethod === 'pix' ? 'Gerando Pix no Asaas...' : 'Confirmando...'}
+                    </>
+                  ) : paymentMethod === 'pix' ? (
+                    `Gerar QR Code Pix (${formatBRL(split.contractorTotal)})`
+                  ) : (
+                    `Pagar com Saldo (${formatBRL(split.contractorTotal)})`
+                  )}
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

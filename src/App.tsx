@@ -16,6 +16,7 @@ import { isSupabaseConfigured, supabase } from './lib/supabase';
 import {
   completeOAuthProfileInSupabase,
   confirmEscrowInSupabase,
+  createAsaasPixChargeInSupabase,
   createNegotiationInSupabase,
   fetchMarketplaceSnapshot,
   RegisterPayload,
@@ -382,15 +383,15 @@ export function App() {
     }
   };
 
-  const handlePayEscrow = async (threadId: string, method: 'pix' | 'carteira' | 'cartao') => {
+  const handlePayWithWallet = async (threadId: string) => {
     if (!currentUser) return;
-    try {
-      await confirmEscrowInSupabase(threadId, method);
-      await refreshLiveData(currentUser.id);
-      showToast('Custódia confirmada! OS criada na Agenda.');
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Erro ao confirmar pagamento.');
-    }
+    await confirmEscrowInSupabase(threadId, 'carteira');
+    await refreshLiveData(currentUser.id);
+    showToast('Pagamento com saldo confirmado! OS criada na Agenda.');
+  };
+
+  const handleCreatePixCharge = async (threadId: string, cpfCnpj?: string) => {
+    return createAsaasPixChargeInSupabase(threadId, cpfCnpj);
   };
 
   const handleCheckIn = async (orderId: string) => {
@@ -601,7 +602,8 @@ export function App() {
           onSendCounterProposal={handleSendCounterProposal}
           onAcceptProposal={handleAcceptProposal}
           onRejectProposal={handleRejectProposal}
-          onPayEscrow={handlePayEscrow}
+          onCreatePixCharge={handleCreatePixCharge}
+          onPayWithWallet={handlePayWithWallet}
           onGoToOrder={(osCode) => {
             const ord = orders.find((o) => o.osCode === osCode);
             if (ord) setView({ kind: 'order', orderId: ord.id });
